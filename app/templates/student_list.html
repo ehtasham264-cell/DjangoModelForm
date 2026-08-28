@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student List</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:Arial, sans-serif;
+            background:#f4f6f9;
+            padding:40px;
+        }
+
+        .container{
+            max-width:800px;
+            margin:auto;
+            background:white;
+            padding:30px;
+            border-radius:12px;
+            box-shadow:0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        h1{
+            text-align:center;
+            margin-bottom:25px;
+            color:#333;
+        }
+
+        ul{
+            list-style:none;
+        }
+
+        .student-item{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:15px 20px;
+            margin-bottom:12px;
+            background:#f8f9fa;
+            border:1px solid #ddd;
+            border-radius:8px;
+        }
+
+        .student-name{
+            font-size:18px;
+            font-weight:bold;
+            color:#333;
+        }
+
+        .actions{
+            display:flex;
+            gap:10px;
+        }
+
+        .actions a{
+            text-decoration:none;
+            padding:8px 14px;
+            border-radius:5px;
+            font-size:14px;
+            font-weight:bold;
+        }
+
+        .view-btn{
+            background:#007bff;
+            color:white;
+        }
+
+        .view-btn:hover{
+            background:#0056b3;
+        }
+
+        .edit-btn{
+            background:#ffc107;
+            color:black;
+        }
+
+        .edit-btn:hover{
+            background:#e0a800;
+        }
+
+        .add-btn{
+            display:inline-block;
+            margin-top:20px;
+            text-decoration:none;
+            background:#28a745;
+            color:white;
+            padding:10px 18px;
+            border-radius:6px;
+            font-weight:bold;
+        }
+
+        .add-btn:hover{
+            background:#218838;
+        }
+
+        .empty{
+            text-align:center;
+            color:gray;
+            padding:20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Student List</h1>
+
+    <ul>
+        {% for s in stu %}
+        <li class="student-item">
+
+            <span class="student-name">
+                {{ s.name }}
+            </span>
+
+            <div class="actions">
+
+                <a href="{% url 'student_details' s.id %}" class="view-btn">
+                    View
+                </a>
+
+                <a href="{% url 'student_edit' s.id %}" class="edit-btn">
+                    Edit
+                </a>
+                <a href="{% url 'student_delete' s.id %}" class="delete-btn">
+                    Delete
+                </a>
+            </div>
+
+        </li>
+        {% empty %}
+        <li class="empty">
+            No Students Found
+        </li>
+        {% endfor %}
+    </ul>
+
+    <a href="{% url 'student_create' %}" class="add-btn">
+        Add New Student
+    </a>
+
+</div>
+
+</body>
+</html>

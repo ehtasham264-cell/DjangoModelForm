@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Added</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:linear-gradient(135deg,#4CAF50,#2E8B57);
+        }
+
+        .container{
+            background:white;
+            padding:40px;
+            width:400px;
+            text-align:center;
+            border-radius:15px;
+            box-shadow:0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .icon{
+            font-size:60px;
+            color:#4CAF50;
+            margin-bottom:15px;
+        }
+
+        h2{
+            color:#333;
+            margin-bottom:10px;
+        }
+
+        p{
+            color:#666;
+            margin-bottom:25px;
+        }
+
+        a{
+            display:inline-block;
+            text-decoration:none;
+            background:#4CAF50;
+            color:white;
+            padding:12px 25px;
+            border-radius:8px;
+            font-weight:bold;
+            transition:0.3s;
+        }
+
+        a:hover{
+            background:#388E3C;
+            transform:translateY(-2px);
+        }
+    </style>
+
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="icon">✅</div>
+
+        <h2>Student Added Successfully</h2>
+
+        <p>The student record has been saved to the database.</p>
+
+        <a href="/">➕ Add Another Student</a>
+
+    </div>
+
+</body>
+</html>
